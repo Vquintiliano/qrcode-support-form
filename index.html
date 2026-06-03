@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code - Registro de Suporte</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Seção de Leitura de QR Code -->
+        <div id="qrSection" class="section active">
+            <div class="card">
+                <h1>📱 Leitor de QR Code</h1>
+                <p class="subtitle">Aponte a câmera para o QR Code</p>
+                
+                <div id="video-container" class="video-container">
+                    <video id="video" playsinline></video>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                </div>
+                
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">▶️ Iniciar Câmera</button>
+                    <button id="stopBtn" class="btn btn-secondary" style="display:none;">⏹️ Parar</button>
+                </div>
+                
+                <div id="result" class="result" style="display:none;"></div>
+                
+                <p class="hint">💡 Ou copie o link do QR Code abaixo para testar:</p>
+                <div class="manual-input">
+                    <input type="text" id="manualInput" placeholder="Cole o link do QR Code aqui..." class="input-field">
+                    <button class="btn btn-primary" onclick="processManualInput()">Verificar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Formulário -->
+        <div id="formSection" class="section">
+            <div class="card">
+                <h1>📋 Registro de Suporte Técnico</h1>
+                <p class="subtitle">Por favor, preencha as informações abaixo</p>
+                
+                <form id="supportForm" class="form">
+                    <div class="form-group">
+                        <label for="userName">👤 Nome Completo *</label>
+                        <input type="text" id="userName" name="userName" required placeholder="Digite seu nome completo" class="input-field">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="machineName">💻 Nome da Máquina *</label>
+                        <input type="text" id="machineName" name="machineName" required placeholder="Ex: PC-001, LAPTOP-ADMIN, etc" class="input-field">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="problem">🔧 Descrição do Problema *</label>
+                        <textarea id="problem" name="problem" required placeholder="Descreva detalhadamente o problema que está enfrentando..." class="textarea-field" rows="6"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">📧 Email (Opcional)</label>
+                        <input type="email" id="email" name="email" placeholder="seu.email@empresa.com" class="input-field">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">☎️ Telefone (Opcional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(00) 9 0000-0000" class="input-field">
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">✅ Enviar Registro</button>
+                        <button type="button" class="btn btn-secondary" onclick="backToQR()">⬅️ Voltar</button>
+                    </div>
+                </form>
+                
+                <div id="successMessage" class="success-message" style="display:none;">
+                    <h2>✨ Registro enviado com sucesso!</h2>
+                    <p>Seu chamado foi registrado. Nossa equipe entrará em contato em breve.</p>
+                    <button class="btn btn-primary" onclick="resetApp()">📱 Novo Registro</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
